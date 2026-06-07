@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ERP Interno - Arca Continental</title>
+    <style>
+        :root {
+            --brand-red: #E31837;
+            --brand-red-hover: #b3122b;
+            --bg-color: #f0f2f5;
+            --text-main: #333333;
+            --text-muted: #666666;
+            --border-color: #cfd4da;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 40px 20px;
+            display: block;
+        }
+
+        .erp-card {
+            background: #e5dbdb;
+            width: 100%;
+            max-width: 550px;
+            padding: 40px;
+            padding-right: 20px;
+            border-radius: 12px;
+            border-top: 6px solid var(--brand-red);
+            margin-left: 160px;
+        }
+
+        .erp-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .erp-logo {
+            color: var(--brand-red);
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+            margin-bottom: 5px;
+        }
+
+        .erp-header h1 {
+            color: var(--text-main);
+            font-size: 22px;
+            margin: 0 0 5px 0;
+            font-weight: 600;
+        }
+
+        .erp-header p {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .formulario {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+
+        .input-group label {
+            font-size: 13px;
+            color: var(--text-main);
+            margin-bottom: 6px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .formulario input {
+            padding: 14px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 15px;
+            background-color: #fafbfc;
+            transition: all 0.3s ease;
+            width: 90%;
+        }
+
+        .formulario input:focus {
+            border-color: var(--brand-red);
+            background-color: #ffffff;
+            box-shadow: 0 0 0 4px rgba(227, 24, 55, 0.15);
+            outline: none;
+        }
+
+        .formulario button {
+            background-color: var(--brand-red);
+            color: #ffffff;
+            border: none;
+            padding: 16px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            width: 100%;
+        }
+
+        .formulario button:hover {
+            background-color: var(--brand-red-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(227, 24, 55, 0.3);
+        }
+
+        .erp-footer {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 12px;
+            color: #999;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="erp-card">
+        <div class="erp-header">
+            <div class="erp-logo">ARCA CONTINENTAL</div>
+            <h1>Sistema ERP Core</h1>
+            <p>Módulo de Ingesta Automatizada EDI-Ágil</p>
+        </div>
+
+        <form class="formulario" onsubmit="event.preventDefault();">
+
+            <div class="input-group">
+                <label>1. Identificador de Cliente (Nombre):</label>
+                <input type="text" id="cliente_id_erp" name="cliente_id_erp" placeholder="Generado por IA...">
+            </div>
+
+            <div class="input-group">
+                <label>2. Apellido del Comprador:</label>
+                <input type="text" id="apellido_comprador" name="apellido_comprador" placeholder="Generado por IA...">
+            </div>
+
+            <div class="input-group">
+                <label>3. Entidad Corporativa (Empresa):</label>
+                <input type="text" id="entidad_corp" name="entidad_corp" placeholder="Ej. Abarrotes del Norte">
+            </div>
+
+            <div class="input-group">
+                <label>4. Calle y Número (Envío):</label>
+                <input type="text" id="domicilio_primario" name="domicilio_primario" placeholder="Calle...">
+            </div>
+
+            <div class="input-group">
+                <label>5. Ciudad de Destino:</label>
+                <input type="text" id="urbe_destino" name="urbe_destino" placeholder="Ciudad...">
+            </div>
+
+            <div class="input-group">
+                <label>6. Estado / Provincia:</label>
+                <input type="text" id="region_estado" name="region_estado" placeholder="Estado...">
+            </div>
+
+            <div class="input-group">
+                <label>7. Código de Área Postal:</label>
+                <input type="text" id="zip_postal" name="zip_postal" placeholder="C.P.">
+            </div>
+
+            <div class="input-group">
+                <label>8. Número Telefónico de Contacto:</label>
+                <input type="text" id="contacto_tel" name="contacto_tel" placeholder="10 dígitos">
+            </div>
+
+            <div class="input-group">
+                <label>9. Descripción del Artículo:</label>
+                <input type="text" id="desc_articulo" name="desc_articulo" placeholder="Extraído del cliente...">
+            </div>
+
+            <div class="input-group">
+                <label>10. Monto Total a Facturar (MXN):</label>
+                <input type="text" id="total_factura_mxn" name="total_factura_mxn" placeholder="$0.00">
+            </div>
+
+            <button type="submit" id="btn-guardar">Registrar en ERP</button>
+        </form>
+
+        <div class="erp-footer">
+            Conectado de forma segura a la red interna • v2.1.0
+        </div>
+    </div>
+
+</body>
+
+</html>
